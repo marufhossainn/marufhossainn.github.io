@@ -1,0 +1,129 @@
+:root{--hero-height:clamp(440px,39vw,590px)}
+.header{background:#17392e;color:#f6f3e9;border-color:#294e40;backdrop-filter:none}
+.header .brand-mark{background:#d7e5d2;color:#17392e}
+.header nav,.header .nav-cta{color:#e4eddf}
+.header nav a:hover{color:#b8dfbd}
+.header .nav-cta,.header #menu{border-color:#668575}
+.header #menu{color:#f6f3e9}
+.hero.panel{height:var(--hero-height);min-height:0;padding:0;display:block;background:radial-gradient(ellipse at 50% 50%,#204b37 0%,#102c22 68%);overflow:visible}
+.hero-layout{width:min(1360px,92%);height:100%;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr);align-items:center;gap:2%}
+.hero-role{position:relative;z-index:3;padding-bottom:20px;min-width:0}
+.hero-role h1,.hero-role h2{font-family:"Segoe UI",Arial,sans-serif;font-size:clamp(32px,4.4vw,69px);font-weight:750;line-height:1.04;letter-spacing:-.075em;margin:10px 0 12px;color:var(--ink)}
+.hero-role p{font-size:clamp(15px,1.35vw,19px);line-height:1.5;color:var(--muted);max-width:340px;margin:0 0 17px}
+.hero-role h1,.hero-role h2{color:#f0f5e9}
+.hero-role p{color:#c0d3c4}
+.hero-role .role-kicker,.hero-role .hero-link{color:#a5e9b9}
+.hero-role .hero-link{border-color:#70a886}
+.hero-role h1 a:hover,.hero-role h2 a:hover,.hero-link:hover{color:#a5e9b9}
+.hero .hero-caption{color:#a8c3ad}.hero-caption i{background:#658a70}
+.role-right{text-align:right}.role-right p{margin-left:auto}
+.role-kicker,.hero-caption,.hero-link{font-size:12px;font-weight:700;letter-spacing:1.4px;color:var(--green)}
+.hero-link{display:inline-flex;gap:9px;align-items:center;letter-spacing:.3px;border-bottom:1px solid var(--green);padding-bottom:3px}
+.hero-link:hover,.hero-role h1 a:hover,.hero-role h2 a:hover{color:#398363}
+.hero-space{height:100%;position:relative;z-index:3;pointer-events:none}
+.hero-caption{position:absolute;bottom:15px;left:4%;right:4%;display:flex;align-items:center;gap:12px;font-size:10px;text-transform:uppercase;color:#5d7264;pointer-events:none}
+.hero-caption i{width:30px;height:1px;background:#9cad99}
+
+/* The portrait occupies its own grid column on every section. */
+.hero-space{height:100%;position:relative;pointer-events:auto;min-width:0}
+.hero-space .portrait-stage{
+  position:absolute;left:50%;top:50%;
+  width:min(100%,600px,calc(var(--hero-height) * 1.05));
+  transform:translate(-50%,-50%);pointer-events:none;
+}
+.portrait-frame{position:relative;width:100%;aspect-ratio:900 / 825}
+.portrait-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.hero-photo{clip-path:inset(0)}
+.hero-signature{clip-path:inset(0 100% 0 0)}
+.hero-hit{display:block;position:absolute;z-index:2;top:8%;height:88%;width:50%;border:0;background:transparent;cursor:pointer}
+.hero-hit:first-of-type{left:0}.hero-hit:last-of-type{right:0}
+.hero-hit:focus-visible{outline:2px solid #a5e9b9;outline-offset:-5px}
+.panel:not(.hero){
+  min-height:calc(100vh - 74px);min-height:calc(100svh - 74px);
+  padding:clamp(40px,6vh,76px) 0;
+}
+.panel:not(.hero) .split{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
+  gap:clamp(28px,6vw,100px);align-items:stretch;
+}
+.panel:not(.hero):not(.left) .split{
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+}
+.panel:not(.hero) .copy{align-self:center;min-width:0;overflow-wrap:anywhere}
+.panel:not(.hero) .space{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  min-width:0;overflow:clip;pointer-events:none;
+}
+.section-portrait{
+  position:sticky;top:calc(74px + 20px);
+  width:min(100%,480px,calc((100svh - 145px) * 1.09));
+  aspect-ratio:900 / 825;flex:none;
+}
+.section-portrait img{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:760px){
+  :root{--hero-height:auto}
+  .hero.panel{height:auto;padding:0;overflow:hidden}
+  .hero-layout{width:88%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-items:start}
+  .hero-space{grid-column:1/-1;grid-row:1;height:auto;aspect-ratio:900 / 825;width:min(85%,360px);margin:20px auto 0}
+  .hero-space .portrait-stage{width:100%}
+  .hero-role{padding:12px 0 48px;overflow-wrap:anywhere}
+  .hero-role h1,.hero-role h2{font-size:clamp(25px,6vw,42px);letter-spacing:-.06em;margin:6px 0 8px}
+  .hero-role p{font-size:14px;margin-bottom:10px}
+  .role-kicker{font-size:10px;letter-spacing:.8px}
+  .hero-caption{bottom:12px}
+  .header nav{background:#17392e;border-color:#294e40}
+  .panel:not(.hero){min-height:0;padding:38px 0 48px}
+  .panel:not(.hero) .split,.panel:not(.hero):not(.left) .split{
+    grid-template-columns:minmax(0,1fr);gap:22px;
+  }
+  .panel:not(.hero) .space{grid-row:1;position:relative}
+  .section-portrait{position:relative;top:auto;width:min(72vw,320px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .section-portrait img,.hero-signature,.hero-photo{transition:none!important}
+}
+
+/* Reset the decorative frame inherited from the shared stylesheet. */
+.hero-space .portrait-frame{
+  border:0;border-radius:0;overflow:visible;background:none;box-shadow:none;
+}
+.hero-space .portrait-frame::before,.hero-space .portrait-frame::after{display:none}
+
+/* A shared portrait travels through the empty space between sections. */
+.motion-bridge{display:none}
+.shared-portrait{display:none}
+@media(min-width:761px){
+  .motion-ready .motion-bridge{
+    display:block;height:clamp(260px,36svh,380px);
+    background:linear-gradient(180deg,var(--bridge-from),var(--bridge-to));
+    position:relative;pointer-events:none;
+  }
+  .motion-ready .shared-portrait{
+    display:block;position:absolute;z-index:4;left:0;top:0;
+    aspect-ratio:900 / 825;transform:translate(-50%,-50%);
+    pointer-events:none;will-change:top,left,width;
+  }
+  .shared-portrait img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  }
+  .shared-portrait .shared-photo{clip-path:inset(0 0 0 50%)}
+  .shared-portrait .shared-ink{opacity:0}
+  .shared-portrait .shared-ink:first-of-type{opacity:1}
+  .motion-ready .hero-space .portrait-stage,
+  .motion-ready .section-portrait{visibility:hidden}
+}
+
+/* Keep the name in its original caption position. */
+.hero-caption .caption-name{
+  font-size:clamp(18px,1.65vw,26px);
+  font-weight:700;letter-spacing:-.035em;text-transform:none;
+  color:#e2f0e4;line-height:1.15;
+}
+.hero-role .role-right h2,.role-right h2{font-size:clamp(28px,3.6vw,56px)}
+@media(max-width:760px){
+  .hero-caption .caption-name{font-size:18px}
+  .role-right h2{font-size:clamp(23px,5.5vw,38px)}
+}
+@media(max-width:380px){
+  .hero-caption i,.hero-caption span:last-child{display:none}
+}

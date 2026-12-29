@@ -1,0 +1,46 @@
+/* Dark backgrounds keep the binary portrait visible throughout the portfolio. */
+body{background:#112c26;color:#edf5eb}
+.panel:not(.hero),.detail{
+  --ink:#edf5eb;--muted:#c1d0c9;--green:#b3eac8;--line:#426158;
+  color:var(--ink);border-color:var(--line);
+}
+#about{
+  --section-ink:url("hero-signature-about.webp");--line:#36594b;
+  background:radial-gradient(ellipse at 25% 50%,#234939 0%,#142e25 74%);
+}
+#education{
+  --section-ink:url("hero-signature-education.webp");--line:#35536a;--green:#a1e6ff;
+  background:radial-gradient(ellipse at 75% 50%,#24465c 0%,#142a3c 74%);
+}
+#projects,.detail{
+  --section-ink:url("hero-signature-projects.webp");--line:#58446b;--green:#dfbcff;
+  background:radial-gradient(ellipse at 25% 50%,#423052 0%,#241c32 74%);
+}
+#skills{
+  --section-ink:url("hero-signature-skills.webp");--line:#31595c;--green:#9ff5e1;
+  background:radial-gradient(ellipse at 75% 50%,#20464a 0%,#122e32 74%);
+}
+#approach{
+  --section-ink:url("hero-signature-approach.webp");--line:#60513b;--green:#ffd596;
+  background:radial-gradient(ellipse at 25% 50%,#483825 0%,#292116 74%);
+}
+#contact{
+  --section-ink:url("hero-signature-contact.webp");--line:#464c73;--green:#c4ccff;
+  background:radial-gradient(ellipse at 75% 50%,#33395e 0%,#1c2139 74%);
+}
+.panel:not(.hero) .info-card,.panel:not(.hero) .project-card{
+  background:#ffffff0b;border-color:var(--line);
+}
+.panel:not(.hero) .tag,.panel:not(.hero) .tags span{
+  background:#ffffff12;border-color:var(--line);color:var(--green);
+}
+.panel:not(.hero) .secondary,.detail .secondary{
+  border-color:var(--line);color:var(--ink);
+}
+.panel:not(.hero) .secondary:hover,.detail .secondary:hover{background:#ffffff15}
+.panel:not(.hero) .primary{background:var(--green);color:#12251e}
+.panel:not(.hero) .demo-status{color:var(--muted);border-color:var(--line)}
+.panel:not(.hero) .text-link,.detail .text-link{color:var(--green)}
+.detail p,.detail li{color:var(--muted)}
+.detail{min-height:75vh}
+footer{background:#122820;color:#c4d3c8}
